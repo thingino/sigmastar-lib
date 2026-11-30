@@ -1,7 +1,7 @@
 # sigmastar-lib
 
 Pre-compiled SigmaStar Infinity6C MI userspace libraries, used to build Thingino
-firmware for SigmaStar Infinity6C (SSC377 / SSC378) cameras.
+firmware for SigmaStar Infinity6C cameras.
 
 ## Contents
 
