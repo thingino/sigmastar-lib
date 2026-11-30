@@ -15,14 +15,16 @@ uClibc drop.
 
 ## Layout
 
-Flat — a single uClibc variant, so no per-libc subdirectories:
+Matches `gtxaspec/ingenic-lib` — the package `.mk` resolves
+`<family>/lib/<drop>/<libc>/<gcc>/`:
 
 ```text
-lib/libmi_*.so
+infinity6c/lib/1230/uclibc/9.1.0/*.so
 ```
 
-The libraries are the "1230" drop, built with the SigmaStar GCC 9.1.0 uClibc
-toolchain; they link under the Thingino GCC-16 uClibc external toolchain.
+The "1230" drop, uClibc, built with SigmaStar's GCC 9.1.0; the libraries link under
+the Thingino GCC-16 uClibc external toolchain. Keeping the drop's path means the
+firmware package references this repo by `SITE` + pin alone.
 
 ## Consumed by
 
