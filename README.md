@@ -13,18 +13,16 @@ The MI 3.0 userspace shared libraries — `libmi_sys`, `libmi_venc`, `libmi_isp`
 set — that the Thingino raptor-hal Infinity6C backend links against. The "1230"
 uClibc drop.
 
-## Layout (proposed)
+## Layout
 
-Mirrors `gtxaspec/ingenic-lib` so one repo can carry multiple libc / toolchain
-variants:
+Flat — a single uClibc variant, so no per-libc subdirectories:
 
 ```text
-lib/<drop>/<libc>/<libc_version>/libmi_*.so
+lib/libmi_*.so
 ```
 
-e.g. `lib/1230/uclibc/<version>/`. Today there is a single uClibc variant (built with
-the SigmaStar GCC 9.1.0 uClibc toolchain; it links under the Thingino GCC-16 uClibc
-external toolchain — to be re-confirmed, and a compat shim added only if needed).
+The libraries are the "1230" drop, built with the SigmaStar GCC 9.1.0 uClibc
+toolchain; they link under the Thingino GCC-16 uClibc external toolchain.
 
 ## Consumed by
 
@@ -32,8 +30,10 @@ external toolchain — to be re-confirmed, and a compat shim added only if neede
 pinned by commit SHA (Buildroot clones at the pin). The firmware never vendors these
 binaries; it fetches them at the pinned commit.
 
-## Provenance & disclaimer
+## License & provenance
 
-Pre-compiled SigmaStar MI libraries collected from public sources (redistributed at
-`johnchia/sigmastar-lib`, pin `cd3c621fd`). Shared for development; mind any licensing
-restrictions that apply to the vendor binaries.
+The repository packaging (this README and the layout) is **MIT** — see `LICENSE`.
+The pre-compiled SigmaStar MI libraries themselves are **vendor-proprietary**:
+collected from public sources (redistributed at `johnchia/sigmastar-lib`, pin
+`cd3c621fd`), shared for development. SigmaStar grants no public license for them;
+mind any licensing restrictions that apply to the vendor binaries.
