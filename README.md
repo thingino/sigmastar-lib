@@ -3,10 +3,7 @@
 Pre-compiled SigmaStar Infinity6C MI userspace libraries, used to build Thingino
 firmware for SigmaStar Infinity6C (SSC377 / SSC378) cameras.
 
-> **Status: planning.** No binaries are pushed yet. This README states the intended
-> contents and layout for maintainer review before the repo is populated.
-
-## Contents (planned)
+## Contents
 
 The MI 3.0 userspace shared libraries — `libmi_sys`, `libmi_venc`, `libmi_isp`,
 `libmi_vif`, `libmi_scl`, `libmi_rgn`, `libmi_ai`, and the rest of the `libmi_*.so`
